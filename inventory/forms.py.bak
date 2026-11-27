@@ -1,0 +1,42 @@
+﻿from django import forms
+from .models import Material, StockEntry
+
+UNIDADE_CHOICES = [
+    ("unidade", "Unidade"),
+    ("resma", "Resma"),
+    ("caixa", "Caixa"),
+    ("pacote", "Pacote"),
+    ("rolo", "Rolo"),
+    ("litro", "Litro"),
+    ("kg", "Quilograma (kg)"),
+    ("metro", "Metro"),
+    ("par", "Par"),
+    ("frasco", "Frasco"),
+    ("fardo", "Fardo"),
+    ("saco", "Saco"),
+    ("kit", "Kit"),
+    ("folha", "Folha"),
+]
+
+class MaterialForm(forms.ModelForm):
+    unidade = forms.ChoiceField(
+        choices=UNIDADE_CHOICES,
+        label="Unidade de medida"
+    )
+
+    class Meta:
+        model = Material
+        fields = ["codigo", "nome", "categoria", "unidade", "ativo"]
+
+class StockEntryForm(forms.ModelForm):
+    class Meta:
+        model = StockEntry
+        fields = ["material", "quantidade", "observacao"]
+
+    def clean_quantidade(self):
+        quantidade = self.cleaned_data["quantidade"]
+        if quantidade <= 0:
+            raise forms.ValidationError(
+                "A quantidade deve ser maior que zero."
+            )
+        return quantidade

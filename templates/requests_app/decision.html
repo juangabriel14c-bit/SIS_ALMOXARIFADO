@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><h1>Analisar pedido #{{pedido.pk}}</h1>
+<p><b>Solicitante:</b> {{pedido.solicitante.get_full_name}} — {{pedido.setor.nome}}</p>
+<p><b>Material:</b> {{pedido.material.nome}} · <b>Quantidade:</b> {{pedido.quantidade}} · <b>Saldo atual:</b> {{pedido.material.saldo}}</p>
+<p><b>Justificativa:</b> {{pedido.justificativa}}</p>
+<form method="post">{% csrf_token %}{{form.as_p}}<button type="submit">Registrar decisão</button></form></section>{% endblock %}

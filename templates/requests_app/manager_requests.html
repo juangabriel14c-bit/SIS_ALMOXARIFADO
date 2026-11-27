@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><h1>Pedidos pendentes</h1>
+<table><tr><th>Solicitante</th><th>Setor</th><th>Material</th><th>Quantidade</th><th>Justificativa</th><th>Data</th><th>Ação</th></tr>
+{% for p in pedidos %}<tr><td>{{p.solicitante.get_full_name}} ({{p.solicitante.username}})</td><td>{{p.setor.nome}}</td><td>{{p.material.nome}}</td><td>{{p.quantidade}} {{p.material.unidade}}</td><td>{{p.justificativa}}</td><td>{{p.criado_em|date:"d/m/Y H:i"}}</td><td><a href="{% url 'decidir_pedido' p.pk %}">Analisar</a></td></tr>
+{% empty %}<tr><td colspan="7">Não há pedidos pendentes.</td></tr>{% endfor %}</table></section>{% endblock %}

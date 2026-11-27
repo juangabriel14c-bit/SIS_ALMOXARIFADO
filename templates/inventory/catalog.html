@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><h1>Catálogo de materiais</h1>
+<form method="get"><label for="q">Buscar por nome ou código</label><input id="q" name="q" value="{{ termo }}" placeholder="Ex.: papel A4 ou PAP-A4"><button>Buscar</button></form>
+<table><thead><tr><th>Código</th><th>Material</th><th>Categoria</th><th>Unidade</th><th>Saldo</th><th>Situação</th></tr></thead><tbody>
+{% for m in materiais %}<tr><td>{{ m.codigo }}</td><td>{{ m.nome }}</td><td>{{ m.categoria }}</td><td>{{ m.unidade }}</td><td>{{ m.saldo }}</td><td class="status">{% if m.saldo > 0 %}Disponível{% else %}Sem estoque{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">Nenhum material encontrado.</td></tr>{% endfor %}</tbody></table></section>{% endblock %}

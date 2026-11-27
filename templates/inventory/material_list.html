@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><div class="actions"><h1 style="flex:1">Materiais</h1><a class="button" href="{% url 'material_novo' %}">Cadastrar material</a><a class="button" href="{% url 'entrada_nova' %}">Registrar entrada</a></div>
+<table><tr><th>Código</th><th>Nome</th><th>Saldo</th><th>Ação</th></tr>{% for m in materiais %}<tr><td>{{m.codigo}}</td><td>{{m.nome}}</td><td>{{m.saldo}} {{m.unidade}}</td><td><a href="{% url 'material_editar' m.pk %}">Editar</a></td></tr>{% endfor %}</table></section>{% endblock %}

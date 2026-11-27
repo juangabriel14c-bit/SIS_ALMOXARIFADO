@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <h1>Solicitar material</h1>
+    <p class="muted">
+        Consulte o estoque antes de informar a quantidade desejada.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label for="{{ form.material.id_for_label }}">
+            Material desejado
+        </label>
+        {{ form.material }}
+        {% for error in form.material.errors %}
+            <p class="danger">{{ error }}</p>
+        {% endfor %}
+
+        <div id="stock-info"
+             style="padding:16px;background:#edf5ee;border-radius:8px;
+                    margin:12px 0 18px;color:#205d2a;">
+            Selecione um material para consultar o estoque.
+        </div>
+
+        <label for="{{ form.quantidade.id_for_label }}">
+            Quantidade desejada
+        </label>
+        {{ form.quantidade }}
+        {% for error in form.quantidade.errors %}
+            <p class="danger">{{ error }}</p>
+        {% endfor %}
+
+        <label for="{{ form.justificativa.id_for_label }}">
+            Justificativa
+        </label>
+        {{ form.justificativa }}
+        {% for error in form.justificativa.errors %}
+            <p class="danger">{{ error }}</p>
+        {% endfor %}
+
+        {% for error in form.non_field_errors %}
+            <p class="danger">{{ error }}</p>
+        {% endfor %}
+
+        <button type="submit">Enviar solicitação</button>
+        <a href="{% url 'meus_pedidos' %}">Cancelar</a>
+    </form>
+</section>
+
+<script>
+const estoque = {
+    {% for material in materiais %}
+    "{{ material.pk }}": {
+        saldo: {{ material.saldo }},
+        unidade: "{{ material.unidade|escapejs }}"
+    },
+    {% endfor %}
+};
+
+const seletor = document.getElementById("id_material");
+const quantidade = document.getElementById("id_quantidade");
+const informacao = document.getElementById("stock-info");
+
+function atualizarEstoque() {
+    const item = estoque[seletor.value];
+
+    if (!item) {
+        informacao.textContent =
+            "Selecione um material para consultar o estoque.";
+        quantidade.removeAttribute("max");
+        return;
+    }
+
+    informacao.textContent =
+        "Estoque disponível: " + item.saldo + " " + item.unidade +
+        ". Quantidade máxima permitida neste momento: " +
+        item.saldo + ".";
+
+    quantidade.max = item.saldo;
+}
+
+seletor.addEventListener("change", atualizarEstoque);
+atualizarEstoque();
+</script>
+{% endblock %}

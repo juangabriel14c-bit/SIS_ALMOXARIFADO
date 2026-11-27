@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Entrar · Almoxarifado{% endblock %}
+{% block content %}<section class="panel" style="max-width:440px;margin:40px auto"><h1>Acesso ao sistema</h1>
+<p class="muted">Entre com sua conta institucional de demonstração.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Entrar</button></form></section>{% endblock %}
