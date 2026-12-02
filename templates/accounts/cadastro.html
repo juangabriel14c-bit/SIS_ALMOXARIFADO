@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+{% block title %}Criar conta | Almoxarifado IFPI{% endblock %}
+
+{% block content %}
+<section class="panel" style="max-width:540px;margin:35px auto">
+    <h1>Criar conta de solicitante</h1>
+    <p class="muted">
+        Cadastre seus dados para solicitar materiais ao almoxarifado.
+    </p>
+
+    {% if sem_setores %}
+        <p class="msg warning">
+            Nenhum setor foi cadastrado. A gerencia precisa cadastrar
+            um setor antes de liberar novos cadastros.
+        </p>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Criar minha conta</button>
+        </form>
+    {% endif %}
+
+    <p style="margin-top:20px">
+        Ja possui cadastro?
+        <a href="{% url 'login' %}">Entrar no sistema</a>
+    </p>
+</section>
+{% endblock %}

@@ -64,3 +64,4 @@ class DecisionForm(forms.Form):
         if dados.get("acao") == "recusar" and not dados.get("motivo", "").strip():
             self.add_error("motivo", "Informe o motivo da recusa.")
         return dados
+    

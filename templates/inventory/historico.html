@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Historico | Almoxarifado IFPI{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Historico do almoxarifado</h1>
+    <p class="muted">
+        Consulte entradas, saidas e solicitacoes registradas no sistema.
+    </p>
+
+    <form method="get" class="actions" style="margin-bottom:22px">
+        <div style="min-width:190px;flex:2">
+            <label>Material</label>
+            <input type="text" name="material"
+                   value="{{ material }}" placeholder="Nome do material">
+        </div>
+        <div style="min-width:140px">
+            <label>Data inicial</label>
+            <input type="date" name="inicio" value="{{ inicio }}">
+        </div>
+        <div style="min-width:140px">
+            <label>Data final</label>
+            <input type="date" name="fim" value="{{ fim }}">
+        </div>
+        <button type="submit">Filtrar</button>
+        <a class="btn" href="{% url 'historico' %}">Limpar</a>
+    </form>
+</section>
+
+{% if gerente %}
+<section class="panel">
+    <h2>Entradas de estoque</h2>
+    <div style="overflow-x:auto">
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Material</th>
+                <th>Quantidade</th>
+                <th>Responsavel</th>
+                <th>Observacao</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in entradas %}
+            <tr>
+                <td>{{ item.data|date:"d/m/Y H:i" }}</td>
+                <td>{{ item.material.nome }}</td>
+                <td>{{ item.quantidade }} {{ item.material.unidade }}</td>
+                <td>{{ item.responsavel.username }}</td>
+                <td>{{ item.observacao|default:"-" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Nenhuma entrada encontrada.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+{% endif %}
+
+<section class="panel">
+    <h2>Saidas de estoque</h2>
+    <div style="overflow-x:auto">
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Material</th>
+                <th>Quantidade</th>
+                <th>Responsavel</th>
+                <th>Solicitante</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in saidas %}
+            <tr>
+                <td>{{ item.data|date:"d/m/Y H:i" }}</td>
+                <td>{{ item.material.nome }}</td>
+                <td>{{ item.quantidade }} {{ item.material.unidade }}</td>
+                <td>{{ item.responsavel.username }}</td>
+                <td>{{ item.pedido.solicitante.username }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Nenhuma saida encontrada.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Solicitacoes e decisoes</h2>
+    <div style="overflow-x:auto">
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Material</th>
+                <th>Quantidade</th>
+                <th>Solicitante</th>
+                <th>Setor</th>
+                <th>Status</th>
+                <th>Decisor</th>
+                <th>Motivo da recusa</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in pedidos %}
+            <tr>
+                <td>{{ item.criado_em|date:"d/m/Y H:i" }}</td>
+                <td>{{ item.material.nome }}</td>
+                <td>{{ item.quantidade }}</td>
+                <td>{{ item.solicitante.username }}</td>
+                <td>{{ item.setor.nome }}</td>
+                <td>{% if item.status == "PENDENTE" %}<span class="status-badge status-pendente">{{ item.get_status_display }}</span>{% elif item.status == "ATENDIDO" %}<span class="status-badge status-atendido">{{ item.get_status_display }}</span>{% elif item.status == "RECUSADO" %}<span class="status-badge status-recusado">{{ item.get_status_display }}</span>{% else %}<span class="status-badge">{{ item.get_status_display }}</span>{% endif %}</td>
+                <td>{{ item.decisor.username|default:"-" }}</td>
+                <td>{{ item.motivo_recusa|default:"-" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="8">Nenhuma solicitacao encontrada.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+{% endblock %}

@@ -5,3 +5,16 @@ __pycache__/
 db.sqlite3
 .env
 staticfiles/
+
+*.bak
+*.sqlite3
+*.db
+.env
+.env.*
+!.env.example
+*.bak
+*.backup*
+templates.backup-status/
+.venv/
+__pycache__/
+staticfiles/

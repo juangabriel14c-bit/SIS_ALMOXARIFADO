@@ -1,4 +1,24 @@
-{% extends "base.html" %}{% block title %}Entrar · Almoxarifado{% endblock %}
-{% block content %}<section class="panel" style="max-width:440px;margin:40px auto"><h1>Acesso ao sistema</h1>
-<p class="muted">Entre com sua conta institucional de demonstração.</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Entrar</button></form></section>{% endblock %}
+﻿{% extends "base.html" %}
+{% block title %}Entrar | Almoxarifado IFPI{% endblock %}
+
+{% block content %}
+<section class="panel" style="max-width:460px;margin:40px auto">
+    <h1>Acesso ao sistema</h1>
+    <p class="muted">Entre com seu nome de usuario e senha.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        {{ form.as_p }}
+        <button type="submit">Entrar</button>
+    </form>
+
+    <hr>
+    <p>
+        Ainda nao tem conta?
+        <a href="{% url 'cadastro' %}">Cadastre-se como solicitante</a>
+    </p>
+</section>
+{% endblock %}
