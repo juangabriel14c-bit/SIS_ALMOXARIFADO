@@ -6,15 +6,35 @@ SECRET_KEY = os.getenv("SECRET_KEY", "chave-local-de-desenvolvimento")
 
 host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 DEBUG = not bool(host)
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "sis-almoxarifado.onrender.com",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://sis-almoxarifado.onrender.com",
+]
 
 if host:
-    ALLOWED_HOSTS = [host]
-    CSRF_TRUSTED_ORIGINS = [f"https://{host}"]
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-else:
-    CSRF_TRUSTED_ORIGINS = []
+    if host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(host)
 
+    origem = f"https://{host}"
+    if origem not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origem)
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https"
+    )
+    CSRF_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = True
+else:
+    SECURE_PROXY_SSL_HEADER = None
+    CSRF_COOKIE_SECURE = False
+    SESSION_COOKIE_SECURE = False
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
