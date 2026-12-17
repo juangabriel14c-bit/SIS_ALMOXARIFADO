@@ -38,9 +38,9 @@ A senha de todas as contas é `IfpiDemo2026!`:
 
 | Perfil | Usuário | Setor |
 |---|---|---|
-| Gerência | `gerencia` | Almoxarifado |
-| Solicitante 1 | `ana` | Coordenação de Informática |
-| Solicitante 2 | `bruno` | Laboratório de Ciências |
+| Gerência | `adm` | Almoxarifado |
+| Solicitante 1 | `solicitante1` | Coordenação de Informática |
+| Solicitante 2 | `solicitante2` | Laboratório de Ciências |
 
 O comando `seed_demo` é idempotente: pode ser executado novamente sem duplicar os registros-base. Ele cria também materiais de exemplo. Para reproduzir exatamente a demonstração da atividade, use o material **PAP-A4 — Resma de papel A4** e ajuste o saldo para zero antes de registrar a entrada inicial de uma unidade (a tela de materiais permite edição do cadastro, mas o saldo é controlado por entradas e saídas).
 
